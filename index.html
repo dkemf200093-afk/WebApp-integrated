@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>웹 프로그래밍 포트폴리오 모음</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --border: #334155;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* 상단 내비게이션 헤더 */
+    .topbar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(37, 99, 235, 0.12);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* 프로젝트 선택 탭 */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* 우측 새 창 열기 버튼 */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .external-link {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .external-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* 메인 뷰어 영역 */
+    .viewer-wrap {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* 모바일 대응 */
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+      .brand h1 {
+        font-size: 1rem;
+      }
+      .nav-tabs {
+        width: 100%;
+        order: 3;
+      }
+      .tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 6px;
+        font-size: 0.8rem;
+      }
+      .external-link {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Web App Portfolio</h1>
+      <span>3 Projects</span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="프로젝트 선택">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true"
+              data-src="weather_step06\weather-app-integrated.html">
+        🌤️ 지역별 날씨
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false"
+              data-src="Seoul_GoogleMaps_GPS_Navigation.html\Seoul_GoogleMaps_GPS_Navigation.html">
+        🗺️ 서울 길찾기
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false"
+              data-src="kyeongbok\gyeongbokgung.html">
+        🏯 경복궁 탐방
+      </button>
+    </nav>
+
+    <div class="actions">
+      <a id="openNewTab" class="external-link" href="weather_step06\weather-app-integrated.html" target="_blank" rel="noopener noreferrer">
+        새 탭으로 열기 ↗
+      </a>
+    </div>
+  </header>
+
+  <main class="viewer-wrap">
+    <iframe id="appViewer" src="weather_step06\weather-app-integrated.html" title="선택된 웹 애플리케이션 화면" allow="geolocation"></iframe>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const viewer = document.getElementById('appViewer');
+    const openNewTab = document.getElementById('openNewTab');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // 기존 활성 탭 해제
+        tabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+
+        // 클릭한 탭 활성화 및 iframe·새 탭 링크 경로 변경
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        const targetUrl = btn.dataset.src;
+        viewer.src = targetUrl;
+        openNewTab.href = targetUrl;
+      });
+    });
+  </script>
+
+</body>
+</html>
